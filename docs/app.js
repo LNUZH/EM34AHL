@@ -164,3 +164,47 @@
      (√(SE<sub>FE</sub>² − SE<sub>RE</sub>²)), ${seGap > Math.abs(gap) ? "larger" : "smaller"} than the gap itself. Not rejecting H<sub>0</sub> does not show that H<sub>0</sub> is true.</p>
      <p>The standard test also assumes that RE is efficient, i.e. homoskedastic and serially uncorrelated errors. For the same banks observed year after year that is unlikely; a cluster-robust version would be needed.</p>`;
 })();
+
+// ---------- multiple-choice checks (no data needed) ----------
+(function () {
+  "use strict";
+  document.querySelectorAll(".quiz details.mc").forEach(box => {
+    const list = box.querySelector("ol[data-correct]");
+    const correct = list.dataset.correct;
+    const options = [...list.querySelectorAll(".mc-option")];
+    const check = box.querySelector(".mc-check");
+    const reset = box.querySelector(".mc-reset");
+    const result = box.querySelector(".mc-result");
+    const explain = box.querySelector(".mc-explain");
+
+    check.addEventListener("click", () => {
+      const chosen = list.querySelector("input:checked");
+      options.forEach(o => {
+        const input = o.querySelector("input");
+        input.disabled = true;
+        if (input.value === correct) o.classList.add("correct");
+        else if (input === chosen) o.classList.add("wrong");
+      });
+      if (!chosen) { result.textContent = `No answer selected. The correct answer is ${correct}.`; result.className = "mc-result"; }
+      else if (chosen.value === correct) { result.textContent = "Correct!"; result.className = "mc-result ok"; }
+      else { result.textContent = `Not quite: you chose ${chosen.value}, the correct answer is ${correct}.`; result.className = "mc-result no"; }
+      explain.hidden = false;
+      check.hidden = true;
+      reset.hidden = false;
+    });
+
+    reset.addEventListener("click", () => {
+      options.forEach(o => {
+        const input = o.querySelector("input");
+        input.checked = false;
+        input.disabled = false;
+        o.classList.remove("correct", "wrong");
+      });
+      result.textContent = "";
+      result.className = "mc-result";
+      explain.hidden = true;
+      reset.hidden = true;
+      check.hidden = false;
+    });
+  });
+})();
