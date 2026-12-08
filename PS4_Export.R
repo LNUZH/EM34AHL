@@ -75,7 +75,8 @@ facts <- list(
                  roe = as.list(coef(lm(roe ~ env, data = d)))),
   slope_npa = list(roa = b_env("roa", "npa"), roe = b_env("roe", "npa")),
   ovb = as.list(ovb[, c("b_short", "b_long", "beta_npa", "npa_on_env", "bias")]),
-  within_share_env = unname(within_share["env"])
+  within_share_env = unname(within_share["env"]),
+  hausman = lapply(split(tests[, c("H_contrast", "p_H_contrast")], tests$y), as.list)  # Q2
 )
 print(facts)
 

@@ -151,4 +151,16 @@
      <p>β̂<sub>short</sub> = β̂<sub>long</sub> + β̂<sub>NPA</sub> · δ̂, with β̂<sub>NPA</sub> = ${signed(o.beta_npa, 2)} (bad loans lower ROE)
      and δ̂ = ${signed(o.npa_on_env, 4)} (banks that report more have fewer bad loans). Bias = (−)·(−) = ${signed(o.bias, 3)} &gt; 0:
      omitting net NPA biases the slope upwards, enough to flip the sign.</p>`;
+
+  // ---------- Q2 answer (Hausman test, ROE) ----------
+  const envRow = (y, model) => R.main.find(r => r.y === y && r.model === model && r.term === "env");
+  const fe = envRow("roe", "FE"), re = envRow("roe", "RE"), h = F.hausman.roe;
+  const gap = fe.b - re.b, seGap = Math.sqrt(fe.se ** 2 - re.se ** 2);
+  document.getElementById("answer-2").innerHTML =
+    `<p>Take ROE: fixed effects give β̂<sub>FE</sub> = ${signed(fe.b, 3)}, random effects β̂<sub>RE</sub> = ${signed(re.b, 3)}, a gap of ${signed(gap, 3)}.
+     Still, the Hausman test does not reject (our H = ${h.H_contrast.toFixed(2)}, p = ${h.p_H_contrast.toFixed(3)}; the paper runs it for ROA and EPS, with the same result).</p>
+     <p>The test has little power here. FE uses only changes within a bank, and only ${F.within_share_env.toFixed(0)}% of the variation in the score is within banks.
+     With ${F.n_banks} banks the FE estimate is imprecise: for the score alone, the gap has a standard error of about ${seGap.toFixed(3)}
+     (√(SE<sub>FE</sub>² − SE<sub>RE</sub>²)), ${seGap > Math.abs(gap) ? "larger" : "smaller"} than the gap itself. Not rejecting H<sub>0</sub> does not show that H<sub>0</sub> is true.</p>
+     <p>The standard test also assumes that RE is efficient, i.e. homoskedastic and serially uncorrelated errors. For the same banks observed year after year that is unlikely; a cluster-robust version would be needed.</p>`;
 })();
