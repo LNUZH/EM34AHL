@@ -11,7 +11,6 @@
 </head>
 <body>
 
-<!-- TODO(team): choose a team name (pseudonym). It appears here and in the footer. -->
 <header class="hero">
   <p class="kicker">Team EM34AHL · Empirical Methods, University of Zurich, HS 2026</p>
   <h1>Do banks that talk more about the environment earn less?</h1>
@@ -134,7 +133,6 @@
   <!-- 6. Interpretation -->
   <section aria-labelledby="meaning-title">
     <h2 id="meaning-title">So does reporting cost banks money?</h2>
-    <!-- TODO(team): shorten / adapt; keep the three points -->
     <ul class="points">
       <li><strong>Bad loans drive the flip.</strong> Banks with more bad loans report less <em>and</em> earn less. Ignore bad loans, and the reporting score looks good because it stands in for "healthy bank".</li>
       <li><strong>Correlation, not cause.</strong> Better or worse managed banks may both report differently and earn differently. And profits might drive reporting, not the other way round.</li>
@@ -145,7 +143,6 @@
   <!-- 7. Exam questions (required: three, progressively harder) -->
   <section aria-labelledby="quiz-title" class="quiz">
     <h2 id="quiz-title">Test yourself: three exam-style questions</h2>
-    <p class="draft-banner">DRAFT – answers to be checked by the team. Remove this banner before submission.</p>
     <details>
       <summary><span class="qn">Q1</span> Without controls, the slope of ROE on the reporting score is positive. With bad loans (net NPA) as a control, it is negative. Use the omitted variable bias formula to explain the sign change.</summary>
       <div class="answer" id="answer-1"></div>
@@ -157,8 +154,8 @@
     <details>
       <summary><span class="qn">Q3</span> Propose an instrument for the reporting score and discuss whether it satisfies relevance and the exclusion restriction.</summary>
       <div class="answer">
-        <p><strong>Instrument:</strong> India's securities regulator SEBI obliges the largest listed firms, ranked by market value, to publish a sustainability report, and it widened this group in steps. Z<sub>it</sub> = 1 if bank <em>i</em> is covered in year <em>t</em>.</p>
-        <p><strong>Relevance</strong> (Z must move the score): plausible, since a duty to report should raise the score, and testable in the first stage (F-statistic above 10). In this sample it likely fails: all banks are large and were probably covered in every year, so Z barely varies.</p>
+        <p><strong>Instrument:</strong> India's securities regulator SEBI obliges the largest listed firms, ranked by market value, to publish a Business Responsibility Report (BRR), and it widened this group in steps. Z<sub>it</sub> = 1 if bank <em>i</em> is covered in year <em>t</em>.</p>
+        <p><strong>Relevance</strong> (Z must move the score): plausible in general, since a duty to report should raise the score; normally checked in the first stage (F-statistic above 10). In this sample it fails: the duty covered the top 500 listed firms from 2015–16 and the top 1,000 from 2019–20, and all sample banks are Nifty Bank constituents. So Z very likely equals 1 in every bank-year: there is no variation in Z and hence no first stage.</p>
         <p><strong>Exclusion</strong> (Z may affect profit only through the score): doubtful. The ranking reflects size and expected profits, and being covered brings reporting duties beyond the environment, with their own costs. Both are paths from Z to profit that bypass the score.</p>
         <p>A credible version would need all listed banks over more years, comparing banks just above and just below the cut-off.</p>
       </div>
