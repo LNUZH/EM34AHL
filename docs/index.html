@@ -144,20 +144,77 @@
   <section aria-labelledby="quiz-title" class="quiz">
     <h2 id="quiz-title">Test yourself: three exam-style questions</h2>
     <details>
-      <summary><span class="qn">Q1</span> Without controls, the slope of ROE on the reporting score is positive. With bad loans (net NPA) as a control, it is negative. Use the omitted variable bias formula to explain the sign change.</summary>
+      <summary><span class="qn">Q1</span> [4 points] Without controls, the slope of ROE on the reporting score is positive. With bad loans (net NPA) as a control, it is negative. Use the omitted variable bias formula to explain the sign change.</summary>
       <div class="answer" id="answer-1"></div>
     </details>
-    <details>
-      <summary><span class="qn">Q2</span> The authors use a Hausman test that does not reject random effects. Why is this weak evidence that the bank effect is uncorrelated with the reporting score here?</summary>
-      <div class="answer" id="answer-2"></div>
+    <details class="mc">
+      <summary><span class="qn">Q1 · Quick check</span> Multiple choice</summary>
+      <div class="answer">
+        <p>Assume that A2 (conditional mean zero error) holds in the regression of ROE on the reporting score and net NPA. Without net NPA, the ROE slope on the reporting score is positive; with net NPA, it is negative. Net NPA lowers ROE (β̂<sub>NPA</sub> &lt; 0), and banks that report more have less net NPA (δ̂ &lt; 0). Which statement is correct?</p>
+        <ol type="A">
+          <li>Omitting net NPA biases the reporting slope downwards, so the true effect is more positive than the short regression suggests.</li>
+          <li>Omitting net NPA biases the reporting slope upwards: the bias β̂<sub>NPA</sub> · δ̂ is the product of two negative terms and therefore positive.</li>
+          <li>There is no omitted variable bias, because net NPA is a control variable and not the variable of interest.</li>
+          <li>The bias is negative, because both β̂<sub>NPA</sub> and δ̂ are negative.</li>
+        </ol>
+      </div>
+    </details>
+    <details class="mc-solution">
+      <summary><span class="qn">Q1 · Quick check</span> Solution</summary>
+      <div class="answer">
+        <p><strong>B.</strong> A gets the direction wrong. C: an omitted control causes bias if it affects the outcome and is correlated with the regressor, and both hold here. D: the product of two negative numbers is positive.</p>
+        <p><em>Exam answer in two sentences:</em> β̂<sub>short</sub> = β̂<sub>long</sub> + β̂<sub>NPA</sub> · δ̂, where net NPA lowers ROE (β̂<sub>NPA</sub> &lt; 0) and is negatively correlated with reporting (δ̂ &lt; 0), so the bias is positive. The short regression therefore overstates the slope, enough to turn a negative conditional association into a positive raw one.</p>
+      </div>
     </details>
     <details>
-      <summary><span class="qn">Q3</span> Propose an instrument for the reporting score and discuss whether it satisfies relevance and the exclusion restriction.</summary>
+      <summary><span class="qn">Q2</span> [4 points] The authors use a Hausman test that does not reject random effects. Why is this weak evidence that the bank effect is uncorrelated with the reporting score here?</summary>
+      <div class="answer" id="answer-2"></div>
+    </details>
+    <details class="mc">
+      <summary><span class="qn">Q2 · Quick check</span> Multiple choice</summary>
+      <div class="answer">
+        <p>With <span data-fact="n_banks"></span> banks over <span data-fact="n_years"></span> years, the Hausman test does not reject random effects. What can you conclude?</p>
+        <ol type="A">
+          <li>The bank effects are uncorrelated with the regressors, so random effects is consistent and, being the most efficient estimator, should be used.</li>
+          <li>Fixed effects is inconsistent here and should not be reported.</li>
+          <li>The FE and RE estimates are not significantly different, but with few banks and little variation within banks the test has low power, so this is weak evidence for random effects.</li>
+          <li>There are no bank-specific effects, so pooled OLS is appropriate.</li>
+        </ol>
+      </div>
+    </details>
+    <details class="mc-solution">
+      <summary><span class="qn">Q2 · Quick check</span> Solution</summary>
+      <div class="answer">
+        <p><strong>C.</strong> A treats not rejecting H<sub>0</sub> as proof that H<sub>0</sub> is true. B: FE is consistent under both H<sub>0</sub> and H<sub>1</sub>; only RE needs the bank effect to be uncorrelated with the regressors. D confuses the Hausman test with the Breusch–Pagan LM test, which asks whether there are bank effects at all.</p>
+        <p><em>Exam answer in two sentences:</em> The Hausman test compares FE, which is always consistent, with RE, which is consistent and efficient only if the bank effect is uncorrelated with the regressors. Here FE is very imprecise, because only a small share of the variation in the score is within banks, so even a sizeable gap between FE and RE is not significant: not rejecting is weak evidence for RE.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="qn">Q3</span> [6 points] Propose an instrument for the reporting score. Does it satisfy the two requirements for a valid instrument? Explain each in 2–3 sentences.</summary>
       <div class="answer">
         <p><strong>Instrument:</strong> India's securities regulator SEBI obliges the largest listed firms, ranked by market value, to publish a Business Responsibility Report (BRR), and it widened this group in steps. Z<sub>it</sub> = 1 if bank <em>i</em> is covered in year <em>t</em>.</p>
-        <p><strong>Relevance</strong> (Z must move the score): plausible in general, since a duty to report should raise the score; normally checked in the first stage (F-statistic above 10). In this sample it fails: the duty covered the top 500 listed firms from 2015–16 and the top 1,000 from 2019–20, and all sample banks are Nifty Bank constituents. So Z very likely equals 1 in every bank-year: there is no variation in Z and hence no first stage.</p>
-        <p><strong>Exclusion</strong> (Z may affect profit only through the score): doubtful. The ranking reflects size and expected profits, and being covered brings reporting duties beyond the environment, with their own costs. Both are paths from Z to profit that bypass the score.</p>
+        <p><strong>Relevance (IV2)</strong> (Z must move the score): plausible in general, since a duty to report should raise the score; normally checked in the first stage (F-statistic above 10). In this sample it fails: the duty covered the top 500 listed firms from 2015–16 and the top 1,000 from 2019–20, and all sample banks are Nifty Bank constituents. So Z very likely equals 1 in every bank-year: there is no variation in Z and hence no first stage.</p>
+        <p><strong>Exogeneity (IV1)</strong> (Z may affect profit only through the score, the exclusion restriction): doubtful. The ranking reflects size and expected profits, and being covered brings reporting duties beyond the environment, with their own costs. Both are paths from Z to profit that bypass the score.</p>
         <p>A credible version would need all listed banks over more years, comparing banks just above and just below the cut-off.</p>
+      </div>
+    </details>
+    <details class="mc">
+      <summary><span class="qn">Q3 · Quick check</span> Multiple choice</summary>
+      <div class="answer">
+        <p>Let Z<sub>it</sub> = 1 if bank <em>i</em> must publish a Business Responsibility Report in year <em>t</em>. Suppose, as is very likely here, every bank in the sample is covered in every year. Which statement is correct?</p>
+        <ol type="A">
+          <li>Z violates instrument relevance (IV2): it does not vary, so there is no first stage. Even with variation, instrument exogeneity (IV1) would be doubtful, because coverage depends on market value, which is related to profits.</li>
+          <li>Z is a valid instrument, because the duty is set by the regulator and is therefore exogenous.</li>
+          <li>Relevance can be checked by testing whether Z is uncorrelated with the error term.</li>
+          <li>The exclusion restriction holds if the first-stage F-statistic is above 10.</li>
+        </ol>
+      </div>
+    </details>
+    <details class="mc-solution">
+      <summary><span class="qn">Q3 · Quick check</span> Solution</summary>
+      <div class="answer">
+        <p><strong>A.</strong> B: a rule set by a regulator can still depend on firm characteristics, here market value, that affect profits. C mixes up the two conditions: Cov(Z, ε) = 0 is instrument exogeneity (IV1), and with one instrument it cannot be tested. D: the first-stage F-statistic tests relevance (IV2), not exogeneity.</p>
+        <p><em>Exam answer in two sentences:</em> Relevance (IV2) fails, because all sample banks are covered in every year, so Z has no variation and cannot explain the reporting score. Exogeneity (IV1) is also doubtful, because coverage is set by market-value rank, which reflects size and expected profits, a path from Z to profit that bypasses the score.</p>
       </div>
     </details>
   </section>
